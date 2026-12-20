@@ -12,6 +12,7 @@ export default function RootLayout() {
         contentStyle: { backgroundColor: colors.background },
       }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="dish/[id]" options={{ title: 'Dish' }} />
     </Stack>
   );
 }
