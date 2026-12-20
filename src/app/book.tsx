@@ -14,7 +14,7 @@ import { dayLabel, nextSevenDays, TIME_SLOTS } from '@/utils/dates';
 type Result = { kind: 'free'; tableNumber: number; seats: number } | { kind: 'full'; otherTimes: string[] };
 
 export default function BookScreen() {
-  const { bookings, setDraft } = useBooking();
+  const { bookings, draft, setDraft } = useBooking();
   const days = nextSevenDays();
 
   const [date, setDate] = useState(days[0]);
@@ -56,7 +56,9 @@ export default function BookScreen() {
 
   function goOn() {
     if (time && result?.kind === 'free') {
-      setDraft({ date, time, guests, tableNumber: result.tableNumber });
+      // Keep the dishes the guest already chose, if they came back to change the time.
+      const quantities = draft ? draft.quantities : {};
+      setDraft({ date, time, guests, tableNumber: result.tableNumber, quantities });
       router.push('/pre-order');
     }
   }
