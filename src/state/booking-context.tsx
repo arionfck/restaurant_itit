@@ -1,6 +1,7 @@
-import { createContext, ReactNode, useContext, useState } from 'react';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 
-import { Booking } from '@/models/booking';
+import { Booking, cancel } from '@/models/booking';
+import { loadBookings, saveBookings } from './storage';
 
 // The booking the guest is making right now (not saved yet).
 export type Draft = {
@@ -13,10 +14,12 @@ export type Draft = {
 
 type BookingState = {
   bookings: Booking[];
+  loaded: boolean; // false while the saved bookings are being read
   draft: Draft | null;
   setDraft: (draft: Draft | null) => void;
   setQuantity: (menuItemId: string, quantity: number) => void;
   addBooking: (booking: Booking) => void;
+  cancelBooking: (id: string) => void;
 };
 
 const BookingContext = createContext<BookingState | null>(null);
@@ -24,7 +27,22 @@ const BookingContext = createContext<BookingState | null>(null);
 // Wraps the whole app, so that every screen can read and change the bookings.
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [bookings, setBookings] = useState<Booking[]>([]);
+  const [loaded, setLoaded] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
+
+  // Read the saved bookings once, when the app starts.
+  useEffect(() => {
+    loadBookings().then((saved) => {
+      setBookings(saved);
+      setLoaded(true);
+    });
+  }, []);
+
+  // Change the list and save it on the phone.
+  function updateBookings(newList: Booking[]) {
+    setBookings(newList);
+    saveBookings(newList);
+  }
 
   function setQuantity(menuItemId: string, quantity: number) {
     if (draft) {
@@ -33,11 +51,16 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   }
 
   function addBooking(booking: Booking) {
-    setBookings([...bookings, booking]);
+    updateBookings([...bookings, booking]);
+  }
+
+  function cancelBooking(id: string) {
+    updateBookings(bookings.map((b) => (b.id === id ? cancel(b) : b)));
   }
 
   return (
-    <BookingContext.Provider value={{ bookings, draft, setDraft, setQuantity, addBooking }}>
+    <BookingContext.Provider
+      value={{ bookings, loaded, draft, setDraft, setQuantity, addBooking, cancelBooking }}>
       {children}
     </BookingContext.Provider>
   );

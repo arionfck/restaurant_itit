@@ -35,10 +35,10 @@ and merged on its own.
 - [x] "Booking confirmed" screen with the confirmation number
 
 ## Phase 5 — My Bookings
-- [ ] Save bookings on the phone with AsyncStorage
-- [ ] My Bookings screen: upcoming and past bookings, with table, guests,
+- [x] Save bookings on the phone with AsyncStorage
+- [x] My Bookings screen: upcoming and past bookings, with table, guests,
       status and the pre-ordered dishes
-- [ ] Cancel a booking (status `cancelled`, the table becomes free again)
+- [x] Cancel a booking (status `cancelled`, the table becomes free again)
 
 ## Phase 6 — Kitchen view
 - [ ] Kitchen screen for staff (link at the bottom of Home): every
