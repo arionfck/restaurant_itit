@@ -1,9 +1,11 @@
 import { Stack } from 'expo-router';
 
 import { colors } from '@/constants/theme';
+import { BookingProvider } from '@/state/booking-context';
 
 export default function RootLayout() {
   return (
+    <BookingProvider>
     <Stack
       screenOptions={{
         headerStyle: { backgroundColor: colors.background },
@@ -13,6 +15,8 @@ export default function RootLayout() {
       }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="dish/[id]" options={{ title: 'Dish' }} />
+      <Stack.Screen name="book" options={{ title: 'Book a table' }} />
     </Stack>
+    </BookingProvider>
   );
 }

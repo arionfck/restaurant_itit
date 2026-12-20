@@ -1,5 +1,5 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import BigButton from '@/components/big-button';
 import DishPhoto from '@/components/dish-photo';
@@ -25,7 +25,7 @@ export default function DishDetailsScreen() {
       <Text style={styles.price}>{formatUzs(item.priceUzs)}</Text>
       <Text style={styles.time}>Ready in {item.prepMinutes} minutes</Text>
       <Text style={styles.description}>{item.description}</Text>
-      <BigButton title="Book a table to pre-order" onPress={() => Alert.alert('Coming soon')} />
+      <BigButton title="Book a table to pre-order" onPress={() => router.push('/book')} />
     </ScrollView>
   );
 }

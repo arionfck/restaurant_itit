@@ -15,13 +15,13 @@ and merged on its own.
 - [x] Dish details screen
 
 ## Phase 3 — Book a table
-- [ ] Mock data for tables and busy evening slots, following the `Table` class
-- [ ] Types for `Customer`, `Booking`, `BookingStatus`; `isFree()` for tables
-- [ ] Booking service: `findFreeTable()` and `suggestTimes()` (sequence
+- [x] Mock data for tables and busy evening slots, following the `Table` class
+- [x] Types for `Customer`, `Booking`, `BookingStatus`; `isFree()` for tables
+- [x] Booking service: `findFreeTable()` and `suggestTimes()` (sequence
       diagram, steps 1–3)
-- [ ] "Book a table" screen: date (next 7 days), time (11:00–21:00), guests
+- [x] "Book a table" screen: date (next 7 days), time (11:00–21:00), guests
       (1–8), "Check availability" button
-- [ ] Result: "Table available" with a "Continue" button, or "No free table"
+- [x] Result: "Table available" with a "Continue" button, or "No free table"
       with other free times that day (the decision in the user flow)
 
 ## Phase 4 — Pre-order and confirm

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import BigButton from '@/components/big-button';
@@ -18,7 +18,7 @@ export default function HomeScreen() {
         <Text style={styles.description}>Uzbek family restaurant in Tashkent</Text>
         <Text style={styles.hours}>Open daily 11:00–23:00</Text>
 
-        <BigButton title="Book a table" onPress={() => Alert.alert('Coming soon')} />
+        <BigButton title="Book a table" onPress={() => router.push('/book')} />
         <BigButton title="View menu" variant="secondary" onPress={() => router.navigate('/menu')} />
       </ScrollView>
     </SafeAreaView>
