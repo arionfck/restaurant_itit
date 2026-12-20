@@ -41,7 +41,7 @@ and merged on its own.
 - [x] Cancel a booking (status `cancelled`, the table becomes free again)
 
 ## Phase 6 — Kitchen view
-- [ ] Kitchen screen for staff (link at the bottom of Home): every
+- [x] Kitchen screen for staff (link at the bottom of Home): every
       confirmed pre-order, sorted by cooking start time, with dishes and
       quantities
 
