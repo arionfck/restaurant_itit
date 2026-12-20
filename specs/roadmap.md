@@ -25,14 +25,14 @@ and merged on its own.
       with other free times that day (the decision in the user flow)
 
 ## Phase 4 — Pre-order and confirm
-- [ ] Types for `PreOrder` and `OrderItem`: `subtotal()`, `total()`,
+- [x] Types for `PreOrder` and `OrderItem`: `subtotal()`, `total()`,
       `kitchenStartTime()`
-- [ ] Pre-order screen: dishes with − / + buttons, quantities, total in UZS
+- [x] Pre-order screen: dishes with − / + buttons, quantities, total in UZS
       (sequence diagram, step 4); "No pre-order" when the booking is less
       than 2 hours away
-- [ ] Name and phone fields, "Confirm booking" button
-- [ ] `createBooking()`, `confirm()`, `sendToKitchen()` (step 5)
-- [ ] "Booking confirmed" screen with the confirmation number
+- [x] Name and phone fields, "Confirm booking" button
+- [x] `createBooking()`, `confirm()`, `sendToKitchen()` (step 5)
+- [x] "Booking confirmed" screen with the confirmation number
 
 ## Phase 5 — My Bookings
 - [ ] Save bookings on the phone with AsyncStorage

@@ -1,8 +1,11 @@
 // BookingService from docs/uml/sequence-diagram.png
 import { busySlotsFor } from '@/data/busy-slots';
 import { TABLES } from '@/data/tables';
-import { Booking, Reservation } from '@/models/booking';
+import { Booking, confirm, Reservation } from '@/models/booking';
+import { Customer } from '@/models/customer';
+import { PreOrder } from '@/models/pre-order';
 import { isFree, Table } from '@/models/table';
+import { sendToKitchen } from '@/services/kitchen';
 import { minutesFromNow, TIME_SLOTS, toMinutes } from '@/utils/dates';
 
 // A guest cannot book a time that starts in less than 30 minutes.
@@ -42,4 +45,42 @@ export function suggestTimes(date: string, wantedTime: string, guests: number, b
   const closest = [...freeTimes].sort((a, b) => distance(a) - distance(b)).slice(0, 4);
   // Show them in time order.
   return closest.sort((a, b) => toMinutes(a) - toMinutes(b));
+}
+
+// "SRK-" and 4 random digits that no other booking uses yet.
+export function newConfirmationNumber(bookings: Booking[]): string {
+  while (true) {
+    const digits = Math.floor(1000 + Math.random() * 9000);
+    const number = `SRK-${digits}`;
+    if (!bookings.some((b) => b.confirmationNumber === number)) {
+      return number;
+    }
+  }
+}
+
+// createBooking(): step 5 of the sequence diagram.
+// Creates the booking and its pre-order, confirms it and notifies the kitchen.
+export function createBooking(
+  customer: Customer,
+  tableNumber: number,
+  date: string,
+  time: string,
+  guests: number,
+  preOrder: PreOrder | null,
+  bookings: Booking[],
+): Booking {
+  const requested: Booking = {
+    id: `${Date.now()}`,
+    confirmationNumber: newConfirmationNumber(bookings),
+    customer,
+    tableNumber,
+    date,
+    time,
+    guests,
+    status: 'requested',
+    preOrder,
+    createdAt: new Date().toISOString(),
+  };
+  const confirmed = confirm(requested);
+  return sendToKitchen(confirmed);
 }
