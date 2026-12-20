@@ -15,12 +15,35 @@ and merged on its own.
 - [ ] Dish details screen
 
 ## Phase 3 — Book a table
-- [ ] TODO: use your wireframes and the sequence diagram
+- [ ] Mock data for tables and busy evening slots, following the `Table` class
+- [ ] Types for `Customer`, `Booking`, `BookingStatus`; `isFree()` for tables
+- [ ] Booking service: `findFreeTable()` and `suggestTimes()` (sequence
+      diagram, steps 1–3)
+- [ ] "Book a table" screen: date (next 7 days), time (11:00–21:00), guests
+      (1–8), "Check availability" button
+- [ ] Result: "Table available" with a "Continue" button, or "No free table"
+      with other free times that day (the decision in the user flow)
 
-## Phase 4 — Pre-order
-- [ ] TODO
+## Phase 4 — Pre-order and confirm
+- [ ] Types for `PreOrder` and `OrderItem`: `subtotal()`, `total()`,
+      `kitchenStartTime()`
+- [ ] Pre-order screen: dishes with − / + buttons, quantities, total in UZS
+      (sequence diagram, step 4); "No pre-order" when the booking is less
+      than 2 hours away
+- [ ] Name and phone fields, "Confirm booking" button
+- [ ] `createBooking()`, `confirm()`, `sendToKitchen()` (step 5)
+- [ ] "Booking confirmed" screen with the confirmation number
 
 ## Phase 5 — My Bookings
-- [ ] TODO
+- [ ] Save bookings on the phone with AsyncStorage
+- [ ] My Bookings screen: upcoming and past bookings, with table, guests,
+      status and the pre-ordered dishes
+- [ ] Cancel a booking (status `cancelled`, the table becomes free again)
 
-Later (not planned yet): online payment, reviews, loyalty points.
+## Phase 6 — Kitchen view
+- [ ] Kitchen screen for staff (link at the bottom of Home): every
+      confirmed pre-order, sorted by cooking start time, with dishes and
+      quantities
+
+Later (not planned yet): a server so that bookings reach the restaurant,
+online payment, SMS confirmation, reviews, loyalty points.
