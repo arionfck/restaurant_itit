@@ -1,6 +1,5 @@
 import { MenuItem } from '@/models/menu-item';
 
-// Mock menu data. Later this will come from the restaurant's server.
 export const MENU: MenuItem[] = [
   {
     id: 'tashkent-plov',
@@ -134,7 +133,6 @@ export const MENU: MenuItem[] = [
   },
 ];
 
-// Returns the menu item with this id, or undefined if there is none.
 export function findMenuItem(id: string): MenuItem | undefined {
   return MENU.find((item) => item.id === id);
 }

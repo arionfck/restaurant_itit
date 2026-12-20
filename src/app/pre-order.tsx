@@ -35,7 +35,6 @@ export default function PreOrderScreen() {
   const digits = phone.replace(/\D/g, '');
   const phoneError = digits.length < 9 ? 'Please enter your phone number' : null;
 
-  // Step 5 of the sequence diagram.
   function confirmBooking() {
     if (!draft) return;
     if (nameError || phoneError) {
@@ -53,7 +52,6 @@ export default function PreOrderScreen() {
     );
     addBooking(booking);
     setDraft(null);
-    // Close the booking flow, so "Back" cannot return to it.
     router.dismissAll();
     router.push({ pathname: '/confirmed', params: { id: booking.id } });
   }
@@ -124,7 +122,6 @@ export default function PreOrderScreen() {
         <BigButton title="Confirm booking" onPress={confirmBooking} />
       </ScrollView>
 
-      {/* Always visible: the total of the pre-order */}
       <View style={styles.totalBar}>
         <Text style={styles.totalText}>Total: {formatUzs(sum)}</Text>
         {preOrder && (

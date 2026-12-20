@@ -21,8 +21,8 @@ const STATUS_LABELS: Record<BookingStatus, string> = {
 
 type Props = {
   booking: Booking;
-  onCancel?: () => void; // no cancel button if missing
-  faded?: boolean; // past and cancelled bookings are shown greyer
+  onCancel?: () => void;
+  faded?: boolean;
 };
 
 export default function BookingCard({ booking, onCancel, faded = false }: Props) {

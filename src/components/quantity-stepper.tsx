@@ -6,10 +6,9 @@ type Props = {
   value: number;
   max: number;
   onChange: (value: number) => void;
-  name: string; // for screen readers: "More Lagman"
+  name: string;
 };
 
-// − 2 + : big buttons to change a quantity.
 export default function QuantityStepper({ value, max, onChange, name }: Props) {
   return (
     <View style={styles.row}>

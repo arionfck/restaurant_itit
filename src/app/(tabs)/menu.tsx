@@ -7,7 +7,6 @@ import { MENU } from '@/data/menu';
 import { CATEGORIES } from '@/models/menu-item';
 import { formatUzs } from '@/utils/format';
 
-// One section per category, in the order of CATEGORIES.
 const sections = CATEGORIES.map((category) => ({
   title: category,
   data: MENU.filter((item) => item.category === category),

@@ -9,7 +9,6 @@ type Props = {
   onPress: () => void;
 };
 
-// A big choice button, used for dates and times.
 export default function Chip({ label, selected, disabled = false, onPress }: Props) {
   return (
     <Pressable

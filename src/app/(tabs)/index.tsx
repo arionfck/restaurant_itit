@@ -9,7 +9,6 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
-        {/* Restaurant photo: a placeholder tile until real photos arrive */}
         <View style={styles.photo}>
           <Text style={styles.photoEmoji}>🍚</Text>
         </View>

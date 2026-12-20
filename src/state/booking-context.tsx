@@ -3,18 +3,17 @@ import { createContext, ReactNode, useContext, useEffect, useState } from 'react
 import { Booking, cancel } from '@/models/booking';
 import { loadBookings, saveBookings } from './storage';
 
-// The booking the guest is making right now (not saved yet).
 export type Draft = {
   date: string;
   time: string;
   guests: number;
   tableNumber: number;
-  quantities: Record<string, number>; // menu item id → how many
+  quantities: Record<string, number>;
 };
 
 type BookingState = {
   bookings: Booking[];
-  loaded: boolean; // false while the saved bookings are being read
+  loaded: boolean;
   draft: Draft | null;
   setDraft: (draft: Draft | null) => void;
   setQuantity: (menuItemId: string, quantity: number) => void;
@@ -24,13 +23,11 @@ type BookingState = {
 
 const BookingContext = createContext<BookingState | null>(null);
 
-// Wraps the whole app, so that every screen can read and change the bookings.
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
 
-  // Read the saved bookings once, when the app starts.
   useEffect(() => {
     loadBookings().then((saved) => {
       setBookings(saved);
@@ -38,7 +35,6 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  // Change the list and save it on the phone.
   function updateBookings(newList: Booking[]) {
     setBookings(newList);
     saveBookings(newList);

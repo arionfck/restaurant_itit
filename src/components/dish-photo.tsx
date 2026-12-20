@@ -7,7 +7,6 @@ type Props = {
   size: number;
 };
 
-// A placeholder "photo" of a dish: a coloured tile with a big emoji.
 export default function DishPhoto({ item, size }: Props) {
   return (
     <View style={[styles.tile, { width: size, height: size, backgroundColor: item.color }]}>

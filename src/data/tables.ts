@@ -1,6 +1,5 @@
 import { Table } from '@/models/table';
 
-// The tables of the restaurant, smallest first.
 export const TABLES: Table[] = [
   { number: 1, seats: 2 },
   { number: 2, seats: 2 },
@@ -15,5 +14,4 @@ export const TABLES: Table[] = [
   { number: 11, seats: 8 },
 ];
 
-// The largest group the app can book.
 export const MAX_GUESTS = 8;

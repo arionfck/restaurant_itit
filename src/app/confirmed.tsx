@@ -8,7 +8,6 @@ import { useBooking } from '@/state/booking-context';
 import { dayLabel } from '@/utils/dates';
 import { formatUzs } from '@/utils/format';
 
-// Close this screen and open a tab.
 function goTo(tab: '/' | '/bookings') {
   router.dismissAll();
   router.navigate(tab);

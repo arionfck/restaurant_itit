@@ -10,7 +10,6 @@ import { findFreeTable, isTimeBookable, suggestTimes } from '@/services/booking-
 import { useBooking } from '@/state/booking-context';
 import { dayLabel, nextSevenDays, TIME_SLOTS } from '@/utils/dates';
 
-// The answer of the booking service after "Check availability".
 type Result = { kind: 'free'; tableNumber: number; seats: number } | { kind: 'full'; otherTimes: string[] };
 
 export default function BookScreen() {
@@ -22,7 +21,6 @@ export default function BookScreen() {
   const [guests, setGuests] = useState(2);
   const [result, setResult] = useState<Result | null>(null);
 
-  // Steps 2–3 of the sequence diagram: ask the service for a free table.
   function check(chosenTime: string) {
     const table = findFreeTable(date, chosenTime, guests, bookings);
     if (table) {
@@ -48,7 +46,6 @@ export default function BookScreen() {
     setResult(null);
   }
 
-  // Tapping a suggested time chooses it and checks it at once.
   function chooseOtherTime(otherTime: string) {
     setTime(otherTime);
     check(otherTime);
@@ -56,7 +53,6 @@ export default function BookScreen() {
 
   function goOn() {
     if (time && result?.kind === 'free') {
-      // Keep the dishes the guest already chose, if they came back to change the time.
       const quantities = draft ? draft.quantities : {};
       setDraft({ date, time, guests, tableNumber: result.tableNumber, quantities });
       router.push('/pre-order');

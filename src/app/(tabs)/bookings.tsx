@@ -9,7 +9,6 @@ import { useBooking } from '@/state/booking-context';
 import { askYesNo } from '@/utils/confirm-dialog';
 import { minutesFromNow } from '@/utils/dates';
 
-// "2026-12-25" + "19:00" → "2026-12-25 19:00", which sorts correctly as text.
 function sortKey(b: Booking): string {
   return `${b.date} ${b.time}`;
 }

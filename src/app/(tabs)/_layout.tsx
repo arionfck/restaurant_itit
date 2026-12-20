@@ -3,7 +3,6 @@ import { Text } from 'react-native';
 
 import { colors } from '@/constants/theme';
 
-// An emoji as a tab icon: no icon library needed.
 function TabIcon({ emoji }: { emoji: string }) {
   return <Text style={{ fontSize: 24 }}>{emoji}</Text>;
 }

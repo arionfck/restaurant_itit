@@ -9,7 +9,6 @@ type Props = {
   disabled?: boolean;
 };
 
-// A large, full-width button that is easy to tap.
 export default function BigButton({ title, onPress, variant = 'primary', disabled = false }: Props) {
   const isPrimary = variant === 'primary';
   return (

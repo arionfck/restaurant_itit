@@ -1,8 +1,6 @@
 import { Reservation } from '@/models/booking';
 import { dayOfWeek } from '@/utils/dates';
 
-// Mock data: tables that guests have already booked by phone.
-// Friday and Saturday evenings are busy (see README.md).
 const FRIDAY = 5;
 const SATURDAY = 6;
 
